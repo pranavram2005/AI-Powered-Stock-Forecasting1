@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plot - Actual vs Predicted Stock Price</title>
+    <script>
+        // Function to show selected image and hide others by adding/removing CSS classes
+        function toggleImage(imageId) {
+            const images = document.querySelectorAll('.image-container');
+            images.forEach(image => {
+                if (image.id === imageId) {
+                    image.classList.add('active'); // Show the selected image
+                } else {
+                    image.classList.remove('active'); // Hide other images
+                }
+            });
+        }
+    </script>
+    
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #f0f4f8, #e0e7ec);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 1100px;
+            text-align: center;
+            height: auto;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #4f6d7a;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #3d5a6c;
+            margin-bottom: 15px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        button {
+            background-color: #4f6d7a;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            margin: 10px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #3d5a6c;
+            transform: translateY(-3px);
+        }
+
+        button:active {
+            background-color: #2e454d;
+        }
+
+        .image-container {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .image-container.active {
+            display: block; /* Show the active image */
+        }
+
+        .metrics {
+    margin-top: 40px;
+    text-align: left;
+    font-family: 'Arial', sans-serif;
+}
+
+.metrics h2 {
+    font-size: 24px;
+    color: #4f6d7a;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.metric-card {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    margin-bottom: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.metric-name {
+    font-weight: 600;
+    color: #3d5a6c;
+}
+
+.metric-value {
+    font-weight: 700;
+    color: #2e454d;
+}
+
+.metric-value {
+    font-size: 20px;
+    padding-left: 8px;
+    text-align: right;
+}
+
+.metric-card:last-child {
+    margin-bottom: 0;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Plot between Date and Stock Price (Actual vs. Predicted)</h1>
+        <h2>Model: {{models}}</h2> 
+        <h2>Trend: {{trend}}</h2>
+    
+        <!-- Buttons to choose images -->
+        <div>
+            <button onclick="toggleImage('image1')">Predicted vs Actual</button>
+            <button onclick="toggleImage('image2')">Trend Plot</button>
+            <button onclick="toggleImage('image3')">Anomalies Plot</button>
+            <button onclick="toggleImage('image4')">Volatility Plot</button>
+        </div>
+
+        <!-- Image Containers with actual image elements -->
+        <div id="image1" class="image-container">
+            <img src="data:image/png;base64,{{ data }}" alt="Predicted vs Actual Price Plot">
+        </div>
+        <div id="image2" class="image-container">
+            <img src="data:image/png;base64,{{ data1 }}" alt="Trend Plot">
+        </div>
+        <div id="image3" class="image-container">
+            <img src="data:image/png;base64,{{ data2 }}" alt="Anomalies Plot">
+        </div>
+        <div id="image4" class="image-container">
+            <img src="data:image/png;base64,{{ data3 }}" alt="Volatility Plot">
+        </div>
+
+        <div class="metrics">
+            <h2>Model Performance Metrics</h2>
+            <div class="metric-card">
+                <div class="metric-name">Accuracy:</div>
+                <div class="metric-value">{{accuracy}}</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-name">MSE:</div>
+                <div class="metric-value">{{mse}}</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-name">RMSE:</div>
+                <div class="metric-value">{{rmse}}</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-name">MAE:</div>
+                <div class="metric-value">{{mae}}</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-name">R-Squared:</div>
+                <div class="metric-value">{{r_squared}}</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

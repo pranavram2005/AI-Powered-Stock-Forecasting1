@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Training</title>
+    {% load static %}
+    <style>
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url("https://cdnlearnblog.etmoney.com/wp-content/uploads/2023/02/investing-at-market-high-1.jpg");
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            background-size: cover; /* Optional: to cover the entire screen */
+            background-position: center; /* Optional: to center the background */
+        }
+
+        .container {
+            margin-top: 90px;
+            background: #ffffffe4;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            padding: 30px 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #4e6d7a;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        label h3 {
+            font-size: 18px;
+            color: #4e6d7a;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            margin: 15px 0;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="file"]:hover {
+            border-color: #4e6d7a;
+        }
+
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #4e6d7a;
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            width: 45%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #3d5a6c;
+        }
+
+        button:active {
+            background: #2b4452;
+            transform: scale(0.98);
+        }
+        .heading{
+            font-size: 33px;
+            position: absolute;
+            top: 5%;
+            color: white;
+            text-align: center;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 25px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <h1 class="heading">Designing a Model for Analysis of Nifty-50 Stocks Price<br> Using Deep Learning</h1>
+    <div class="container">
+        <h1>Model Training Interface</h1>
+        <p>Select a company stock data file and choose a model to train:</p>
+        <form method="post" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label><h3>Upload Dataset</h3></label>
+            <input type="file" name="file" id="file">
+            
+            <div class="button-container">
+                <button type="submit" name="model" value="LSTM">Train LSTM</button>
+                <button type="submit" name="model" value="LSTM-CNN">Train LSTM-CNN</button>
+                <button type="submit" name="model" value="LSTM-GRU">Train LSTM-GRU</button>
+                <button type="submit" name="model" value="LSTM-Transformer">Train LSTM-Transformer Hybrid</button>
+                <button type="submit" name="model" value="LSTM-Stacked_CNN">Train LSTM-Stacked CNN</button>
+                <button type="submit" name="model" value="LSTM-SVR">Train LSTM-SVR</button>
+                <button type="submit" name="model" value="GRU_ONLY">Train ONLY-GRU</button>
+                <button type="submit" name="model" value="CNN_ONLY">Train ONLY-CNN</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
